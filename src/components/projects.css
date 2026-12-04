@@ -1,0 +1,561 @@
+/* Scoped to Projects: the original page styles remain in style.css. */
+.album-section {
+  isolation: isolate;
+  overflow: clip;
+}
+.album-stage {
+  position: relative;
+  max-width: 760px;
+  width: calc(100% - 170px);
+  min-height: 650px;
+  margin: 62px auto 0;
+  perspective: 1400px;
+  isolation: isolate;
+}
+.album-card {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  border: 1px solid #e7ebf1;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 15px 45px #172b4d20;
+  transform-origin: 50% 80%;
+  touch-action: pan-y;
+  will-change: transform;
+  overflow: hidden;
+}
+.album-card:not(.is-active) {
+  pointer-events: none;
+}
+.album-cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 13px 13px 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  touch-action: pan-y;
+  border-radius: 24px 24px 0 0;
+}
+.album-cover:focus-visible {
+  outline-offset: -5px;
+}
+.album-preview {
+  border: 1px solid #e1e7ef;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #eef5ff;
+}
+.album-browser {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #f5f7fa;
+  padding: 0 12px;
+  border-bottom: 1px solid #e9edf2;
+}
+.album-browser > span {
+  width: 6px;
+  height: 6px;
+  background: #c7d2e0;
+  border-radius: 50%;
+}
+.album-browser > div {
+  font:
+    11px Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  line-height: 1.4;
+  text-align: center;
+  background: white;
+  border: 1px solid #e9edf2;
+  border-radius: 4px;
+  padding: 3px 12px;
+  margin: auto;
+  max-width: 80%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #5f6368;
+}
+.album-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.75;
+  object-fit: cover;
+  object-position: top;
+  pointer-events: none;
+  user-select: none;
+}
+.album-image-unavailable {
+  aspect-ratio: 1.75;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  color: #40536e;
+  text-align: center;
+  font-size: 14px;
+}
+.album-image-unavailable strong {
+  font-size: 24px;
+}
+.album-flip-hint {
+  position: absolute;
+  right: 26px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  background: #fffffff2;
+  border: 1px solid #e1e7ef;
+  border-radius: 9px;
+  font:
+    12px Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: #0866d9;
+  box-shadow: 0 4px 15px #172b4d0c;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+.album-cover:hover .album-flip-hint,
+.album-cover:focus-visible .album-flip-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+.album-card-body {
+  padding: 22px 28px 25px;
+  cursor: pointer;
+}
+.album-card-body .kicker {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+}
+.album-card-body h3 {
+  font-size: 27px;
+  margin: 9px 0 6px;
+}
+.album-subtitle {
+  font-size: 14px;
+  color: #40536e;
+  margin: 0 0 10px;
+  line-height: 1.6;
+}
+.album-description {
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0;
+}
+.album-card .tags {
+  margin-top: 16px;
+  align-items: center;
+  gap: 7px;
+}
+.album-card .tags span {
+  font-size: 13px;
+  padding: 7px 10px;
+}
+.album-more-tech {
+  font:
+    13px Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: #0866d9;
+  background: #eef5ff;
+  border: 1px solid #d9e5f6;
+  padding: 7px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.album-more-tech:hover {
+  background: #e0edff;
+}
+.album-links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+  border-top: 1px solid #e9edf2;
+  padding-top: 19px;
+  margin-top: 20px;
+  cursor: default;
+}
+.album-links .btn {
+  gap: 10px;
+  font-size: 14px;
+  padding: 11px 18px;
+}
+.album-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #40536e;
+}
+.album-source:hover {
+  color: #0866d9;
+}
+.album-details {
+  margin-left: auto;
+  background: transparent;
+  border: 0;
+  color: #0866d9;
+  font:
+    600 14px Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  cursor: pointer;
+  padding: 10px 0;
+}
+.album-details:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.album-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 6px;
+}
+.album-icon-button {
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border: 1px solid #d5dce5;
+  border-radius: 50%;
+  color: #0866d9;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
+}
+.album-icon-button:hover {
+  background: #eef5ff;
+  box-shadow: 0 5px 15px #0866d915;
+}
+.album-icon-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.album-counter {
+  font-size: 15px;
+  margin: 0;
+  min-width: 65px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.album-counter strong {
+  font-size: 22px;
+  color: #0866d9;
+}
+.album-counter > span:not(.album-sr-only) {
+  margin-left: 4px;
+  color: #5f6368;
+}
+.album-instructions {
+  text-align: center;
+  font-size: 14px;
+  margin: 18px auto 24px;
+  line-height: 1.7;
+  max-width: 550px;
+}
+.album-index {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.album-index button {
+  font:
+    13px Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: #5f6368;
+  border: 1px solid #e7ebf1;
+  border-radius: 30px;
+  background: white;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.album-index button.selected {
+  background: #eef5ff;
+  color: #0866d9;
+  border-color: #cddfff;
+}
+.album-index button:hover {
+  border-color: #a9c9f4;
+  color: #0866d9;
+}
+.album-index button:disabled {
+  cursor: default;
+}
+.album-section > .textlink {
+  margin-top: 30px;
+}
+.album-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.album-dialog {
+  color: #202124;
+  background: white;
+  border: 1px solid #e1e7ef;
+  border-radius: 24px;
+  max-width: 800px;
+  width: calc(100% - 32px);
+  max-height: 90dvh;
+  margin: auto;
+  padding: 0;
+  box-shadow: 0 25px 100px #172b4d40;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.album-dialog::backdrop {
+  background: #172b4d80;
+  backdrop-filter: blur(6px);
+}
+.album-dialog-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #fffffff5;
+  backdrop-filter: blur(15px);
+  padding: 16px 24px;
+}
+.album-dialog-toolbar .album-icon-button {
+  width: 38px;
+  height: 38px;
+}
+.album-dialog-inner > .album-preview {
+  margin: 0 24px;
+}
+.album-dialog-body {
+  padding: 28px 30px 32px;
+}
+.album-dialog-body > .kicker {
+  text-transform: uppercase;
+  font-size: 11px;
+}
+.album-dialog h2 {
+  font-size: 34px;
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+.album-dialog h3 {
+  font-size: 20px;
+  margin-top: 26px;
+}
+.album-dialog .tags {
+  margin-top: 15px;
+}
+.album-dialog .btn {
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .album-stage {
+    width: calc(100% - 125px);
+    margin-top: 50px;
+  }
+  .album-card-body {
+    padding: 21px 24px;
+  }
+  .album-description {
+    font-size: 15px;
+  }
+  .album-card-body h3 {
+    font-size: 25px;
+  }
+}
+@media (max-width: 600px) {
+  .album-stage {
+    width: calc(100% - 48px);
+    margin-top: 42px;
+    min-height: 650px;
+  }
+  .album-card {
+    border-radius: 18px;
+  }
+  .album-cover {
+    padding: 9px 9px 0;
+    border-radius: 18px 18px 0 0;
+  }
+  .album-preview {
+    border-radius: 10px;
+  }
+  .album-browser {
+    height: 25px;
+    padding-inline: 8px;
+    gap: 4px;
+  }
+  .album-browser > span {
+    width: 4px;
+    height: 4px;
+  }
+  .album-browser > div {
+    font-size: 9px;
+    padding: 2px 6px;
+  }
+  .album-flip-hint {
+    display: none;
+  }
+  .album-card-body {
+    padding: 19px 18px 21px;
+  }
+  .album-card-body .kicker {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+  .album-card-body h3 {
+    font-size: 23px;
+  }
+  .album-subtitle {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 9px;
+  }
+  .album-description {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .album-card .tags {
+    gap: 6px;
+    margin-top: 13px;
+  }
+  .album-card .tags span,
+  .album-more-tech {
+    font-size: 12px;
+    padding: 7px 9px;
+  }
+  .album-links {
+    gap: 12px 17px;
+    padding-top: 16px;
+    margin-top: 17px;
+  }
+  .album-links .btn {
+    font-size: 13px;
+    padding: 10px 15px;
+  }
+  .album-source {
+    font-size: 13px;
+  }
+  .album-details {
+    font-size: 13px;
+    margin-left: 0;
+  }
+  .album-controls {
+    gap: 28px;
+    margin-top: 10px;
+  }
+  .album-instructions {
+    font-size: 13px;
+    margin: 16px 12px 22px;
+  }
+  .album-index {
+    gap: 8px;
+  }
+  .album-index button {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+  .album-dialog {
+    border-radius: 18px;
+    max-height: 92dvh;
+  }
+  .album-dialog-toolbar {
+    padding: 14px 17px;
+  }
+  .album-dialog-inner > .album-preview {
+    margin-inline: 16px;
+  }
+  .album-dialog-body {
+    padding: 23px 20px 28px;
+  }
+  .album-dialog h2 {
+    font-size: 29px;
+  }
+  .album-dialog .btn {
+    padding: 12px 18px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 360px) {
+  .album-stage {
+    width: calc(100% - 38px);
+  }
+  .album-card-body {
+    padding: 17px 15px 20px;
+  }
+  .album-card-body h3 {
+    font-size: 21px;
+  }
+  .album-description {
+    font-size: 14px;
+  }
+  .album-links .btn {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+  .album-source {
+    font-size: 12px;
+  }
+  .album-details {
+    font-size: 13px;
+  }
+  .album-card .tags span,
+  .album-more-tech {
+    font-size: 11px;
+    padding: 7px 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .album-card {
+    will-change: auto;
+  }
+  .album-section * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
