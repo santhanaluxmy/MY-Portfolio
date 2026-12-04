@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  base: "./",
+  base: "/MY-Portfolio/",
   plugins: [tailwindcss()],
   esbuild: { jsx: "automatic" },
   build: {

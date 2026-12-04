@@ -6,7 +6,7 @@ test("the album cycles through all five real screenshots, wraps, and preserves p
 }) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("/");
+  await page.goto("./");
   for (const project of projects) {
     const card = page.locator(".album-card.is-active");
     await expect(
@@ -77,7 +77,7 @@ test("the original design, portrait, navigation, contact, and résumé remain av
   page,
   request,
 }) => {
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.locator(".hero h1")).toHaveText("Hi, I’mSanthana Luxmy.");
   await expect(page.locator(".hero h1 span")).toHaveCSS(
     "color",
@@ -123,7 +123,7 @@ test("the original design, portrait, navigation, contact, and résumé remain av
     "href",
     `mailto:${profile.email}`,
   );
-  const response = await request.get("/resume.pdf");
+  const response = await request.get("./resume.pdf");
   expect(response.ok()).toBe(true);
   expect(response.headers()["content-type"]).toContain("application/pdf");
   expect((await response.body()).subarray(0, 4).toString()).toBe("%PDF");
@@ -142,7 +142,7 @@ test("reduced motion, touch swipes, and separate website buttons work without au
   context,
 }, testInfo) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("./");
   await page.locator(".album-cover").first().scrollIntoViewIfNeeded();
   const session = await context.newCDPSession(page);
   await session.send("Emulation.setTouchEmulationEnabled", {

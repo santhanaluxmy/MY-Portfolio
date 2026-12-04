@@ -4,15 +4,14 @@ The existing React/Vite portfolio with its original white-and-blue styling, syst
 
 ## Develop
 
-Use Node.js 20.19+ (22.12+ recommended).
+Use Node.js 20.19+ (22.12+ recommended). Run these commands from the directory containing `package.json`: `portfolio/` in the original workspace, or the repository root after cloning from GitHub.
 
 ```sh
-cd portfolio
 npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. If you are already in the `portfolio` directory, omit `cd portfolio`.
+Open the local URL printed by Vite, including `/MY-Portfolio/`.
 
 ## Build and deploy
 
@@ -21,7 +20,21 @@ npm run build
 npm run preview
 ```
 
-Deploy `dist/` to a static host. For Vercel, select `portfolio` as the root directory, `npm run build` as the build command, and `dist` as the output directory. For GitHub Pages, upload the contents of `dist/` using your deployment workflow. Relative asset paths support hosting under a repository subdirectory. Navigation uses native section anchors, so no router rewrites are required.
+The production Vite base path is `/MY-Portfolio/`. Local development and preview URLs therefore include that path, for example `http://localhost:5173/MY-Portfolio/`. Navigation uses native section anchors, so no router rewrites are required.
+
+Publish the production build to the configured `origin` repository:
+
+```sh
+npm run deploy
+```
+
+`predeploy` runs the build first, and `gh-pages -d dist` publishes only `dist/` to the `gh-pages` branch, preserving branch history. Source code remains on `main`.
+
+Repository: [santhanaluxmy/MY-Portfolio](https://github.com/santhanaluxmy/MY-Portfolio)
+
+Website: [santhanaluxmy.github.io/MY-Portfolio](https://santhanaluxmy.github.io/MY-Portfolio/)
+
+In repository **Settings → Pages**, select **Deploy from a branch**, **gh-pages**, and **/ (root)**, then save. Future deployments use the same command.
 
 ## Content and assets
 
@@ -47,7 +60,7 @@ Install Google Chrome, then run:
 npm test
 ```
 
-The test runner starts or reuses Vite on port 5174. Tests cover all five projects and wraparound, real screenshot loading, separate website links, touch swipes in both directions, manual-only rotation, popup contents and keyboard focus, the restored colour/font/portrait styles, mobile navigation, résumé responses, horizontal overflow, and reduced motion at desktop, tablet, 390px, and 320px widths. Failure traces and screenshots are written to the ignored `test-results/` directory. Set `CHROME_PATH` to use another Chromium executable.
+The test runner starts or reuses Vite on port 5174 under `/MY-Portfolio/`. Tests cover all five projects and wraparound, real screenshot loading, separate website links, touch swipes in both directions, manual-only rotation, popup contents and keyboard focus, the restored colour/font/portrait styles, mobile navigation, résumé responses, horizontal overflow, and reduced motion at desktop, tablet, 390px, and 320px widths. Failure traces and screenshots are written to the ignored `test-results/` directory. Set `CHROME_PATH` to use another Chromium executable. Set `PORTFOLIO_TEST_URL` to test an already running preview or the live website without starting a local server.
 
 To regenerate the PDF after content changes:
 
